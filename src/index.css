@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 96%;
+    --foreground: 20 20% 15%;
+
+    --card: 35 40% 92%;
+    --card-foreground: 20 20% 15%;
+
+    --popover: 30 30% 96%;
+    --popover-foreground: 20 20% 15%;
+
+    --primary: 38 80% 55%;
+    --primary-foreground: 20 20% 10%;
+
+    --secondary: 10 70% 65%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 30 20% 90%;
+    --muted-foreground: 20 10% 50%;
+
+    --accent: 340 60% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 20% 85%;
+    --input: 30 20% 85%;
+    --ring: 38 80% 55%;
+
+    --radius: 1rem;
+
+    --celebration: 48 95% 65%;
+    --celebration-foreground: 30 30% 10%;
+    --glow: 38 90% 60%;
+  }
+
+  .dark {
+    --background: 20 20% 8%;
+    --foreground: 30 30% 92%;
+    --card: 20 15% 12%;
+    --card-foreground: 30 30% 92%;
+    --popover: 20 20% 8%;
+    --popover-foreground: 30 30% 92%;
+    --primary: 38 80% 55%;
+    --primary-foreground: 20 20% 10%;
+    --secondary: 10 70% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 15% 18%;
+    --muted-foreground: 30 15% 60%;
+    --accent: 340 60% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 38 80% 55%;
+    --celebration: 48 95% 65%;
+    --celebration-foreground: 30 30% 10%;
+    --glow: 38 90% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(38 80% 55% / 0.3); }
+  50% { box-shadow: 0 0 60px hsl(38 80% 55% / 0.6), 0 0 100px hsl(48 95% 65% / 0.3); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
